@@ -1,0 +1,77 @@
+@using Identity.Entities
+@model List<Identity.Models.UserListModel>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Kullanıcı Paneli";
+}
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <h2 class="text-primary"><i class="bi bi-people-fill"></i> Kullanıcı Yönetimi</h2>
+            <a asp-controller="User" asp-action="Create" class="btn btn-success float-end">
+                <i class="bi bi-person-plus-fill"></i> Yeni Kullanıcı Ekle
+            </a>
+        </div>
+        <hr />
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="bi bi-list-ul"></i> Sisteme Kayıtlı Kullanıcılar</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Kullanıcı Adı</th>
+                        <th>E-Posta Adresi</th>
+                        <th>Roller</th> 
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td class="text-muted fw-bold">@user.Id</td>
+                                <td>@user.UserName</td>
+                                <td>@user.Email</td>
+                                <td>
+                                    @if (user.Roles.Any())
+                                    {
+                                        foreach (var role in user.Roles)
+                                        {
+                                            <span class="badge bg-info text-dark me-1">@role</span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Rol Yok</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <a asp-controller="User" asp-action="AssignRole" asp-route-id="@user.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-person-gear"></i> Rolleri Yönet
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-danger py-4">
+                                <i class="bi bi-exclamation-circle"></i> Sistemde listelenecek kullanıcı bulunamadı.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

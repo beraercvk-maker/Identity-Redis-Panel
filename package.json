@@ -1,0 +1,13 @@
+{
+  "name": "identity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node tooling config for the Identity project",
+  "scripts": {
+    "build": "echo \"No JS build configured\"",
+    "test": "echo \"No tests specified\""
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  }
+}

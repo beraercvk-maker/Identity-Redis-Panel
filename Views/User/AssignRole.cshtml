@@ -1,0 +1,56 @@
+@model Identity.Models.RoleAssignSendModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Rol Atama";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-badge"></i> @ViewBag.UserName - Rol Yönetimi</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="User" asp-action="AssignRole" method="post">
+                        
+                        <input type="hidden" asp-for="UserId" />
+
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rol Adı</th>
+                                    <th class="text-end">Atama Durumu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Roles.Count; i++)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">
+                                            @Model.Roles[i].Name
+                                            
+                                            <input type="hidden" asp-for="@Model.Roles[i].RoleId" />
+                                            <input type="hidden" asp-for="@Model.Roles[i].Name" />
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="form-check form-switch d-inline-block">
+                                                <input class="form-check-input fs-5" type="checkbox" asp-for="@Model.Roles[i].HasRole">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Değişiklikleri Kaydet</button>
+                            <a asp-controller="User" asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

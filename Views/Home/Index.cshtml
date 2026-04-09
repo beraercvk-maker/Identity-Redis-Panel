@@ -1,0 +1,19 @@
+﻿@model Identity.Controllers.HomeCacheData
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 text-primary">Redis Test Ekranı</h1>
+    
+    <div class="card shadow mt-4 w-50 mx-auto">
+        <div class="card-body">
+            <h3 class="text-success">
+                <i class="bi bi-clock-history"></i> Sayfa Yüklenme Zamanı: 
+                <strong>@Model.LoadTime.ToString("HH:mm:ss")</strong>
+            </h3>
+            <p class="text-muted mt-2">Bu sayfanın verisi Redis'ten gelmektedir.</p>
+        </div>
+    </div>
+</div>

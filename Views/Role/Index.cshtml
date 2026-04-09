@@ -1,0 +1,38 @@
+@model IEnumerable<Entities.AppRole> 
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2><i class="bi bi-shield-lock"></i> Roller</h2>
+    <a asp-controller="Role" asp-action="Create" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-circle"></i> Yeni Rol Ekle
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Rol ID</th>
+                <th>Rol Adı</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var role in Model)
+                {
+                    <tr>
+                        <td>@role.Id</td>
+                        <td><span class="badge bg-secondary">@role.Name</span></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="2" class="text-center text-muted">Henüz hiç rol eklenmemiş.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
